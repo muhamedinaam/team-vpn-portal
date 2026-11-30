@@ -136,7 +136,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">Select Exit Gateway</h2>
-          <p class="section-desc">Route your traffic through any of our 3 dedicated cloud nodes.</p>
+          <p class="section-desc">Route your traffic through any of our dedicated cloud nodes across Europe, Asia-Pacific, and the Middle East.</p>
         </div>
         <button id="pingAllBtn" class="btn btn-secondary btn-sm" title="Re-test latency to all servers">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -270,6 +270,94 @@
               <span>Switch to Australia</span>
             </button>
             <button class="btn btn-secondary download-conf-btn" data-region="australia" title="Download WireGuard .conf for Australia">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>.conf</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- UAE (Dubai) Card -->
+        <div class="region-card glass-panel" data-region="uae" id="cardUae">
+          <div class="region-badge-active">ACTIVE EXIT</div>
+          <div class="card-head">
+            <div class="flag-circle">🇦🇪</div>
+            <div class="head-info">
+              <h3 class="region-name">UAE (Dubai)</h3>
+              <span class="city-name">Dubai</span>
+            </div>
+            <div class="aws-pill">me-central-1</div>
+          </div>
+          <div class="card-specs">
+            <div class="spec-row">
+              <span class="spec-key">Public Server IP:</span>
+              <span class="spec-val code-font server-ip-display" id="ipDisplayUae">15.185.120.45</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Estimated Latency:</span>
+              <span class="spec-val latency-badge low-ping" id="pingUae">52 ms</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Protocol Port:</span>
+              <span class="spec-val code-font">UDP 51820</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Server Health:</span>
+              <span class="spec-val text-success">Online (99.9%)</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary select-region-btn" data-region="uae">
+              <span>Switch to UAE</span>
+            </button>
+            <button class="btn btn-secondary download-conf-btn" data-region="uae" title="Download WireGuard .conf for UAE">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>.conf</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Qatar Card -->
+        <div class="region-card glass-panel" data-region="qatar" id="cardQatar">
+          <div class="region-badge-active">ACTIVE EXIT</div>
+          <div class="card-head">
+            <div class="flag-circle">🇶🇦</div>
+            <div class="head-info">
+              <h3 class="region-name">Qatar</h3>
+              <span class="city-name">Doha</span>
+            </div>
+            <div class="aws-pill">me-central1</div>
+          </div>
+          <div class="card-specs">
+            <div class="spec-row">
+              <span class="spec-key">Public Server IP:</span>
+              <span class="spec-val code-font server-ip-display" id="ipDisplayQatar">34.18.90.12</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Estimated Latency:</span>
+              <span class="spec-val latency-badge low-ping" id="pingQatar">56 ms</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Protocol Port:</span>
+              <span class="spec-val code-font">UDP 51820</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Server Health:</span>
+              <span class="spec-val text-success">Online (99.9%)</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary select-region-btn" data-region="qatar">
+              <span>Switch to Qatar</span>
+            </button>
+            <button class="btn btn-secondary download-conf-btn" data-region="qatar" title="Download WireGuard .conf for Qatar">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -420,6 +508,22 @@
           <input type="text" id="inputIpAustralia" class="input-field" placeholder="e.g. 13.239.112.78">
         </div>
 
+        <div class="input-group">
+          <label for="inputIpUae" class="input-label">
+            <span>🇦🇪 UAE (Dubai) Public IP</span>
+            <span class="label-sub">Port: 51820</span>
+          </label>
+          <input type="text" id="inputIpUae" class="input-field" placeholder="e.g. 15.185.120.45">
+        </div>
+
+        <div class="input-group">
+          <label for="inputIpQatar" class="input-label">
+            <span>🇶🇦 Qatar (Doha) Public IP</span>
+            <span class="label-sub">Port: 51820</span>
+          </label>
+          <input type="text" id="inputIpQatar" class="input-field" placeholder="e.g. 34.18.90.12">
+        </div>
+
         <div class="alert-tip">
           <strong>Tip:</strong> These values are stored safely in your browser's local storage.
         </div>
@@ -463,8 +567,8 @@
         <div class="guide-step">
           <div class="step-num">2</div>
           <div class="step-content">
-            <h4>Select Your Name & Desired Country</h4>
-            <p>Choose your name from the top header (Alex, Maya, Liam, Elena, or Jordan). Then click on <strong>Germany</strong>, <strong>France</strong>, or <strong>Australia</strong>.</p>
+            <h4>Select Your Member Profile & Desired Country</h4>
+            <p>Choose your member account from the top header (Member-1 to Member-4, Admin). Then select <strong>Germany</strong>, <strong>Australia</strong>, <strong>UAE (Dubai)</strong>, or <strong>Qatar</strong>.</p>
           </div>
         </div>
 
