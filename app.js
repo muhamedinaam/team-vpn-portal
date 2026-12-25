@@ -128,6 +128,18 @@ const DEFAULT_SERVERS = {
     serverPublicKey: "c2VydmVyLXFhdGFyLWRvaGEtcHVibGljLWtleS0yMDI2",
     basePing: 56,
     jitterRange: 8
+  },
+  israel: {
+    key: "israel",
+    country: "Israel",
+    city: "Tel Aviv",
+    flag: "🇮🇱",
+    awsRegion: "il-central-1",
+    ip: "51.85.39.4",
+    port: 51820,
+    serverPublicKey: "c2VydmVyLWlzcmFlbC10ZWwtYXZpdi1wdWJsaWMta2V5",
+    basePing: 46,
+    jitterRange: 8
   }
 };
 
@@ -151,18 +163,20 @@ function loadPersistedSettings() {
       if (parsed.australia) appState.servers.australia.ip = parsed.australia;
       if (parsed.uae) appState.servers.uae.ip = parsed.uae;
       if (parsed.qatar) appState.servers.qatar.ip = parsed.qatar;
+      if (parsed.israel) appState.servers.israel.ip = parsed.israel;
     }
   } catch (err) {
     console.warn("Could not load stored settings:", err);
   }
 }
 
-function saveSettings(germanyIp, franceIp, australiaIp, uaeIp, qatarIp) {
+function saveSettings(germanyIp, franceIp, australiaIp, uaeIp, qatarIp, israelIp) {
   appState.servers.germany.ip = germanyIp.trim() || DEFAULT_SERVERS.germany.ip;
   appState.servers.france.ip = franceIp.trim() || DEFAULT_SERVERS.france.ip;
   appState.servers.australia.ip = australiaIp.trim() || DEFAULT_SERVERS.australia.ip;
   appState.servers.uae.ip = (uaeIp && uaeIp.trim()) || DEFAULT_SERVERS.uae.ip;
   appState.servers.qatar.ip = (qatarIp && qatarIp.trim()) || DEFAULT_SERVERS.qatar.ip;
+  appState.servers.israel.ip = (israelIp && israelIp.trim()) || DEFAULT_SERVERS.israel.ip;
 
   localStorage.setItem(
     "aeroshield_server_settings",
@@ -171,7 +185,8 @@ function saveSettings(germanyIp, franceIp, australiaIp, uaeIp, qatarIp) {
       france: appState.servers.france.ip,
       australia: appState.servers.australia.ip,
       uae: appState.servers.uae.ip,
-      qatar: appState.servers.qatar.ip
+      qatar: appState.servers.qatar.ip,
+      israel: appState.servers.israel.ip
     })
   );
 }
@@ -242,6 +257,7 @@ function updateUI() {
   if (document.getElementById("ipDisplayAustralia")) document.getElementById("ipDisplayAustralia").textContent = appState.servers.australia.ip;
   if (document.getElementById("ipDisplayUae")) document.getElementById("ipDisplayUae").textContent = appState.servers.uae.ip;
   if (document.getElementById("ipDisplayQatar")) document.getElementById("ipDisplayQatar").textContent = appState.servers.qatar.ip;
+  if (document.getElementById("ipDisplayIsrael")) document.getElementById("ipDisplayIsrael").textContent = appState.servers.israel.ip;
 
   // 4. Update Profile Generator Section
   document.getElementById("profileUserPill").textContent = `User: ${currentUser.name}`;
@@ -419,7 +435,7 @@ function renderTeamRoster() {
       </td>
       <td><span class="code-font text-accent">${member.ip}</span></td>
       <td><span class="code-font" style="font-size:0.75rem;color:var(--text-muted);">${member.publicKey.slice(0, 16)}...</span></td>
-      <td><span class="code-font">🇩🇪 🇦🇺 🇦🇪 🇶🇦 (All)</span></td>
+      <td><span class="code-font">🇩🇪 🇦🇺 🇦🇪 🇶🇦 🇮🇱 (All)</span></td>
       <td><span class="latency-badge ${statusBadgeClass}">${member.status}</span></td>
       <td>
         <button class="btn btn-secondary btn-sm switch-user-btn" data-index="${index}">
@@ -449,7 +465,8 @@ function refreshLatencies() {
     france: 38 + Math.floor(Math.random() * 12),
     australia: 178 + Math.floor(Math.random() * 20),
     uae: 48 + Math.floor(Math.random() * 8),
-    qatar: 52 + Math.floor(Math.random() * 8)
+    qatar: 52 + Math.floor(Math.random() * 8),
+    israel: 44 + Math.floor(Math.random() * 10)
   };
 
   if (document.getElementById("pingGermany")) document.getElementById("pingGermany").textContent = `${pings.germany} ms`;
@@ -457,6 +474,7 @@ function refreshLatencies() {
   if (document.getElementById("pingAustralia")) document.getElementById("pingAustralia").textContent = `${pings.australia} ms`;
   if (document.getElementById("pingUae")) document.getElementById("pingUae").textContent = `${pings.uae} ms`;
   if (document.getElementById("pingQatar")) document.getElementById("pingQatar").textContent = `${pings.qatar} ms`;
+  if (document.getElementById("pingIsrael")) document.getElementById("pingIsrael").textContent = `${pings.israel} ms`;
 
   const heroPing = pings[appState.activeRegion] || 45;
   document.getElementById("heroLatency").textContent = `~${heroPing} ms`;
@@ -565,6 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("inputIpAustralia").value = appState.servers.australia.ip;
     if (document.getElementById("inputIpUae")) document.getElementById("inputIpUae").value = appState.servers.uae.ip;
     if (document.getElementById("inputIpQatar")) document.getElementById("inputIpQatar").value = appState.servers.qatar.ip;
+    if (document.getElementById("inputIpIsrael")) document.getElementById("inputIpIsrael").value = appState.servers.israel.ip;
     settingsModal.style.display = "flex";
   });
   document.getElementById("closeSettingsBtn").addEventListener("click", () => {
@@ -576,7 +595,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const aus = document.getElementById("inputIpAustralia").value;
     const uae = document.getElementById("inputIpUae") ? document.getElementById("inputIpUae").value : "";
     const qat = document.getElementById("inputIpQatar") ? document.getElementById("inputIpQatar").value : "";
-    saveSettings(ger, fra, aus, uae, qat);
+    const isr = document.getElementById("inputIpIsrael") ? document.getElementById("inputIpIsrael").value : "";
+    saveSettings(ger, fra, aus, uae, qat, isr);
     updateUI();
     settingsModal.style.display = "none";
     showToast("AWS Endpoints saved successfully!");
@@ -587,7 +607,8 @@ document.addEventListener("DOMContentLoaded", () => {
       DEFAULT_SERVERS.france.ip,
       DEFAULT_SERVERS.australia.ip,
       DEFAULT_SERVERS.uae.ip,
-      DEFAULT_SERVERS.qatar.ip
+      DEFAULT_SERVERS.qatar.ip,
+      DEFAULT_SERVERS.israel.ip
     );
     updateUI();
     settingsModal.style.display = "none";

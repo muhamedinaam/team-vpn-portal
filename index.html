@@ -367,6 +367,50 @@
             </button>
           </div>
         </div>
+
+        <!-- Israel (Tel Aviv) Card -->
+        <div class="region-card glass-panel" data-region="israel" id="cardIsrael">
+          <div class="region-badge-active">ACTIVE EXIT</div>
+          <div class="card-head">
+            <div class="flag-circle">🇮🇱</div>
+            <div class="head-info">
+              <h3 class="region-name">Israel</h3>
+              <span class="city-name">Tel Aviv</span>
+            </div>
+            <div class="aws-pill">il-central-1</div>
+          </div>
+          <div class="card-specs">
+            <div class="spec-row">
+              <span class="spec-key">Public Server IP:</span>
+              <span class="spec-val code-font server-ip-display" id="ipDisplayIsrael">51.85.39.4</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Estimated Latency:</span>
+              <span class="spec-val latency-badge low-ping" id="pingIsrael">46 ms</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Protocol Port:</span>
+              <span class="spec-val code-font">UDP 51820</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Server Health:</span>
+              <span class="spec-val text-success">Online (99.9%)</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary select-region-btn" data-region="israel">
+              <span>Switch to Israel</span>
+            </button>
+            <button class="btn btn-secondary download-conf-btn" data-region="israel" title="Download WireGuard .conf for Israel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>.conf</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -524,6 +568,14 @@
           <input type="text" id="inputIpQatar" class="input-field" placeholder="e.g. 34.18.90.12">
         </div>
 
+        <div class="input-group">
+          <label for="inputIpIsrael" class="input-label">
+            <span>🇮🇱 Israel (Tel Aviv) Public IP</span>
+            <span class="label-sub">Port: 51820</span>
+          </label>
+          <input type="text" id="inputIpIsrael" class="input-field" placeholder="e.g. 51.85.39.4">
+        </div>
+
         <div class="alert-tip">
           <strong>Tip:</strong> These values are stored safely in your browser's local storage.
         </div>
@@ -568,7 +620,7 @@
           <div class="step-num">2</div>
           <div class="step-content">
             <h4>Select Your Member Profile & Desired Country</h4>
-            <p>Choose your member account from the top header (Member-1 to Member-4, Admin). Then select <strong>Germany</strong>, <strong>Australia</strong>, <strong>UAE (Dubai)</strong>, or <strong>Qatar</strong>.</p>
+            <p>Choose your member account from the top header (Member-1 to Member-4, Admin). Then select <strong>Germany</strong>, <strong>Australia</strong>, <strong>UAE (Dubai)</strong>, <strong>Qatar</strong>, or <strong>Israel (Tel Aviv)</strong>.</p>
           </div>
         </div>
 
